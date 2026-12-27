@@ -18,6 +18,7 @@
 #include "Creature.h"
 #include "Group.h"
 #include "GroupReference.h"
+#include "IndividualProgression.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "ScriptedCreature.h"
@@ -81,6 +82,27 @@ public:
         boss_lord_kazzakAI(Creature* creature) : ScriptedAI(creature)
         {
             _supremeMode = false;
+        }
+
+        // Tofu: he stands in the open world only for characters before stage 8 (Naxxramas 40 not done), so for no free character, whether eras are on or off.
+        static bool IsHisTime(Player const* player)
+        {
+            if (player->IsGameMaster())
+                return true;
+
+            return sIndividualProgression->isBeforeProgression(ObjectAccessor::FindConnectedPlayer(player->GetGUID()), PROGRESSION_PRE_TBC);
+        }
+
+        bool CanBeSeen(Player const* player) override
+        {
+            return IsHisTime(player);
+        }
+
+        // The core lets a creature attack a player who cannot see it, so he must leave those players and their pets alone.
+        bool CanAIAttack(Unit const* target) const override
+        {
+            Player const* player = target->GetCharmerOrOwnerPlayerOrPlayerItself();
+            return !player || IsHisTime(player);
         }
 
         void Reset() override
