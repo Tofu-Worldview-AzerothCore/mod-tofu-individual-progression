@@ -422,7 +422,7 @@ public:
     uint32 VanillaPvpKillRank1, VanillaPvpKillRank2, VanillaPvpKillRank3, VanillaPvpKillRank4, VanillaPvpKillRank5, VanillaPvpKillRank6, VanillaPvpKillRank7, VanillaPvpKillRank8, VanillaPvpKillRank9, VanillaPvpKillRank10, VanillaPvpKillRank11, VanillaPvpKillRank12, VanillaPvpKillRank13, VanillaPvpKillRank14;
     std::string excludedAccountsRegex, botAccountsRegex, sharedFactionIdsRegex;
 
-    // Tofu Worldview: per-character Progression mode.
+    // Tofu: per-character Progression mode.
     // A character is a progression character only when it chose Progression at the challenge shrine (mod-challenge-modes stores the choice as a player setting).
     // Every other character on a normal account is held at the last tier (PROGRESSION_WOTLK_TIER_5): no locks, no level caps, no gating.
     std::string tofuModeSource, tofuInitSource;

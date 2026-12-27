@@ -1,6 +1,7 @@
-// Tofu Worldview: vanilla, TBC, and Wrath versions of the open world, by progression.
+// Tofu: vanilla, TBC, and Wrath versions of the open world, by progression.
 //
-// The era bits divide phase 1: every player who is in phase 1 also carries the bit of its era, and a player whom a quest or an encounter takes out of phase 1 carries none, so those phases separate players as they always did. Spawns that every era shares stay in phase 1 and carry all three bits, so they fight, help, and find the era-only ones; a spawn that belongs to some eras only has just those era bits (the tofu_*_eras_* files in wow-tofuworld-internal, sql/db_world).
+// The era bits divide phase 1: a player in phase 1 also carries the bit of its era; a player a quest or encounter takes out of phase 1 carries none.
+// Spawns shared by every era stay in phase 1 with all three bits; an era-only spawn has just its era bits (set by the server's era SQL).
 // With IndividualProgression.Tofu.Eras.Enable = 0 everyone gets the Wrath bit, which is the 3.3.5a world.
 #include "Chat.h"
 #include "Creature.h"

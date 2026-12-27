@@ -78,7 +78,7 @@ void IndividualProgression::ForceUpdateProgressionState(Player* player, Progress
     if (!player || !player->IsInWorld())
         return;
 
-    // Tofu: newState 0 (PROGRESSION_START) is valid; it removes every progression quest. Upstream returned early here, so a reset to the start was impossible.
+    // Tofu: newState 0 (PROGRESSION_START) is valid; it removes every progression quest, which resets to the start.
 
     // remove all hidden progression quests first
     for (uint8 i = PROGRESSION_MOLTEN_CORE; i <= PROGRESSION_WOTLK_TIER_5; ++i)
@@ -488,7 +488,7 @@ void IndividualProgression::SyncBotsProgressionToLeader(Group* group)
     }
 }
 
-// ---- Tofu Worldview: per-character Progression mode ----
+// ---- Tofu: per-character Progression mode ----
 
 bool IndividualProgression::isProgressionCharacter(Player* player)
 {

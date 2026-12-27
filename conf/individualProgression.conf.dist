@@ -527,7 +527,7 @@ IndividualProgression.LimitedSetRepCommand = 1
 IndividualProgression.sharedFactionIdsRegex = "59|270|349|509|510|529|576|589|609|729|730|749|889|890|909"
 
 ###################################################################################################
-# Tofu Worldview: per-character Progression mode
+# Per-character Progression mode (Tofu Worldview fork)
 #
 # A character on a normal account is a progression character only when it chose Progression at
 # the challenge shrine (mod-challenge-modes). Every other character is held at the last tier: no
