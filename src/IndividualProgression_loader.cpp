@@ -47,6 +47,7 @@ void AddSC_individualProgression_commandscript();
 void AddSC_mod_individual_progression_awareness();
 void AddSC_mod_individual_progression_player();
 void AddSC_mod_individual_progression_eras();
+void AddSC_mod_individual_progression_groups();
 void AddSC_mod_individual_progression_pvp();
 void AddSC_mod_individual_progression_battleground();
 void AddSC_mod_individual_progression_ioq();
@@ -101,6 +102,7 @@ void Addmod_individual_progressionScripts()
     AddSC_mod_individual_progression_awareness();
     AddSC_mod_individual_progression_player();
     AddSC_mod_individual_progression_eras();
+    AddSC_mod_individual_progression_groups();
     AddSC_mod_individual_progression_pvp();
     AddSC_mod_individual_progression_battleground();
     AddSC_mod_individual_progression_ioq();

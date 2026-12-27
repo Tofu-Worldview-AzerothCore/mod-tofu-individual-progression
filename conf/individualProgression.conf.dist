@@ -560,6 +560,10 @@ IndividualProgression.sharedFactionIdsRegex = "59|270|349|509|510|529|576|589|60
 #        Description: Show each player the open world of its own era: vanilla mob placement and patrols until tier 8 (Into the Breach, after Naxxramas 40), TBC's until tier 13 (after Sunwell), then 3.3.5a's. Needs the _eras_ SQL files. 0 puts everyone in the 3.3.5a world. A change reaches a player at its next zone change, map change, or login.
 #        Default:     0
 #
+# IndividualProgression.Tofu.GroupByExpansion.Enable
+#        Description: A character on Progression can only be in a group with characters of its own expansion or an earlier one. Its expansion goes by its stage (Classic 0 to 7, The Burning Crusade 8 to 12, Wrath of the Lich King from 13 on); everyone else, bots included, goes by level (up to 60, 61 to 70, 71 and up). Battlegrounds, Wintergrasp, and GMs with .gm on are exempt, and the Dungeon Finder never proposes a group that breaks it. Reloads with .reload config. EnforceGroupRules stays 0.
+#        Default:     0 (no limit)
+#
 IndividualProgression.Tofu.ModeSettingSource = "mod-challenge-modes"
 IndividualProgression.Tofu.ModeSettingIndex = 10
 IndividualProgression.Tofu.InitSettingSource = "mod-tofu-progression"
@@ -567,3 +571,4 @@ IndividualProgression.Tofu.LevelTokenItem = 701001
 IndividualProgression.Tofu.LoginEnabledMessage = 0
 IndividualProgression.Tofu.VanillaPvpRanks.Enable = 1
 IndividualProgression.Tofu.Eras.Enable = 0
+IndividualProgression.Tofu.GroupByExpansion.Enable = 0
