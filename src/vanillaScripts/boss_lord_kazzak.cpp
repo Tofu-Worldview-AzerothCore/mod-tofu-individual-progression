@@ -41,16 +41,17 @@ enum Texts
     EMOTE_SUPREME  = 8
 };
 
+// Tofu: the volley, cleave, thunderclap, and Capture Soul are his own from patch 1.12, not Doom Lord Kazzak's from Outland.
 enum Spells
 {
-    SPELL_SHADOW_VOLLEY         = 30354,
-    SPELL_CLEAVE                = 31779,
-    SPELL_THUNDERCLAP           = 36706,
+    SPELL_SHADOW_VOLLEY         = 21341,
+    SPELL_CLEAVE                = 20691,
+    SPELL_THUNDERCLAP           = 26554,
     SPELL_VOID_BOLT             = 21066,
     SPELL_MARK_OF_KAZZAK        = 21056,
     SPELL_MARK_OF_KAZZAK_DAMAGE = 21058,
     SPELL_ENRAGE                = 32964,
-    SPELL_CAPTURE_SOUL          = 32966,
+    SPELL_CAPTURE_SOUL          = 21054,
     SPELL_TWISTED_REFLECTION    = 21063,
 };
 
