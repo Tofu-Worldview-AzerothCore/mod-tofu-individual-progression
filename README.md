@@ -11,7 +11,7 @@ Fork of [mod-individual-progression](https://github.com/ZhengPeiRu21/mod-individ
 
 ## Install
 
-Clone into `modules/` of your AzerothCore source, re-run CMake, and rebuild. Copy `conf/individualProgression.conf.dist` to `individualProgression.conf`.
+Clone into your AzerothCore source: `git clone https://github.com/Tofu-Worldview-AzerothCore/mod-tofu-individual-progression modules/mod-individual-progression`, re-run CMake, and rebuild. Copy `conf/individualProgression.conf.dist` to `individualProgression.conf`.
 
 Requires the Tofu Worldview fork of mod-challenge-modes, where players choose Progression. Eras need era spawn SQL that this repo does not ship.
 
