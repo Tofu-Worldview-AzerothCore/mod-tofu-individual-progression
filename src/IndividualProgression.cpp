@@ -3,6 +3,7 @@
 */
 
 #include "IndividualProgression.h"
+#include "IndividualProgressionHaste.h"
 #include "naxxramas_40.h"
 #include "ReputationMgr.h"
 
@@ -70,6 +71,11 @@ void IndividualProgression::UpdateProgressionState(Player* player, ProgressionSt
             player->RewardQuest(quest, 0, player, false, false);
         }
         RefreshEra(player);
+
+        // Tofu: patch 3.1 comes with this stage (IndividualProgressionHaste.h).
+        RangedHaste::Refresh(player);
+        if (player->getClass() == CLASS_HUNTER && currentState < PROGRESSION_WOTLK_TIER_1 && newState >= PROGRESSION_WOTLK_TIER_1 && sIndividualProgression->isNormalAccount(player) && player->GetSession())
+            ChatHandler(player->GetSession()).SendSysMessage("|cff00ff00Patch 3.1:|r your shots are now 15% faster with any ranged weapon. Quivers and ammo pouches no longer give haste.");
     }
 }
 
@@ -102,6 +108,7 @@ void IndividualProgression::ForceUpdateProgressionState(Player* player, Progress
     }
 
     sIndividualProgression->RefreshEra(player);
+    RangedHaste::Refresh(player);
 }
 
 void IndividualProgression::CheckAdjustments(Player* player) const
@@ -109,12 +116,7 @@ void IndividualProgression::CheckAdjustments(Player* player) const
     if (!enabled || !player || !player->IsInWorld())
         return;
 
-    if (player->getClass() == CLASS_HUNTER)
-    {
-        // Remove the 15% built-in ranged haste that was added to hunters in WotLK - This lets us add haste spells back to quivers
-        player->RemoveAura(RANGED_HASTE_SPELL);
-        player->CastSpell(player, RANGED_HASTE_SPELL, false);
-    }
+    RangedHaste::Refresh(player); // Tofu
 
     player->RemoveAura(HP_AURA_SPELL);
     player->RemoveAura(ABSORB_SPELL);

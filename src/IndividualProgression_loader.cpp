@@ -50,6 +50,7 @@ void AddSC_mod_individual_progression_eras();
 void AddSC_mod_individual_progression_alterac();
 void AddSC_mod_individual_progression_herald();
 void AddSC_mod_individual_progression_lost_arms();
+void AddSC_mod_individual_progression_haste();
 void AddSC_mod_individual_progression_groups();
 void AddSC_mod_individual_progression_pvp();
 void AddSC_mod_individual_progression_battleground();
@@ -108,6 +109,7 @@ void Addmod_individual_progressionScripts()
     AddSC_mod_individual_progression_alterac();
     AddSC_mod_individual_progression_herald();
     AddSC_mod_individual_progression_lost_arms();
+    AddSC_mod_individual_progression_haste();
     AddSC_mod_individual_progression_groups();
     AddSC_mod_individual_progression_pvp();
     AddSC_mod_individual_progression_battleground();
