@@ -248,9 +248,9 @@ class spell_grobbulus_poison : public SpellScript
 };
 
 // This will overwrite the declared 10 and 25 man mutating injection to handle all versions of the spell script
-class spell_grobbulus_mutating_injection_aura : public AuraScript
+class spell_grobbulus_mutating_injection_aura_40 : public AuraScript
 {
-    PrepareAuraScript(spell_grobbulus_mutating_injection_aura);
+    PrepareAuraScript(spell_grobbulus_mutating_injection_aura_40);
 
     bool Validate(SpellInfo const* /*spellInfo*/) override
     {
@@ -281,7 +281,7 @@ class spell_grobbulus_mutating_injection_aura : public AuraScript
 
     void Register() override
     {
-        AfterEffectRemove += AuraEffectRemoveFn(spell_grobbulus_mutating_injection_aura::HandleRemove, EFFECT_0, SPELL_AURA_DUMMY, AURA_EFFECT_HANDLE_REAL);
+        AfterEffectRemove += AuraEffectRemoveFn(spell_grobbulus_mutating_injection_aura_40::HandleRemove, EFFECT_0, SPELL_AURA_DUMMY, AURA_EFFECT_HANDLE_REAL);
     }
 };
 
@@ -290,5 +290,5 @@ void AddSC_boss_grobbulus_40()
     new boss_grobbulus_40();
     new boss_grobbulus_poison_cloud_40();
     // RegisterSpellScript(spell_grobbulus_poison);
-    RegisterSpellScript(spell_grobbulus_mutating_injection_aura);
+    RegisterSpellScriptWithArgs(spell_grobbulus_mutating_injection_aura_40, "spell_grobbulus_mutating_injection_aura");
 }

@@ -324,10 +324,10 @@ public:
     };
 };
 
-class spell_web_wrap_damage : public AuraScript
+class spell_web_wrap_damage_40 : public AuraScript
 {
 public:
-    PrepareAuraScript(spell_web_wrap_damage);
+    PrepareAuraScript(spell_web_wrap_damage_40);
 
     bool Validate(SpellInfo const* /*spellInfo*/) override
     {
@@ -352,7 +352,7 @@ public:
 
     void Register() override
     {
-        OnEffectPeriodic += AuraEffectPeriodicFn(spell_web_wrap_damage::OnPeriodic, EFFECT_1, SPELL_AURA_PERIODIC_DAMAGE);
+        OnEffectPeriodic += AuraEffectPeriodicFn(spell_web_wrap_damage_40::OnPeriodic, EFFECT_1, SPELL_AURA_PERIODIC_DAMAGE);
     }
 };
 
@@ -360,5 +360,5 @@ void AddSC_boss_maexxna_40()
 {
     new boss_maexxna_40();
     new boss_maexxna_webwrap_40();
-    RegisterSpellScript(spell_web_wrap_damage);
+    RegisterSpellScriptWithArgs(spell_web_wrap_damage_40, "spell_web_wrap_damage");
 }

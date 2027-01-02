@@ -425,10 +425,10 @@ public:
     };
 };
 
-// This will overwrite the declared 10 and 25 man frost explosion to handle all versions of the spell script
-class spell_sapphiron_frost_explosion : public SpellScript
+// This overrides the core's script for every version of the spell: the level 60 Sapphiron picks its own targets, any other caster gets the core's line of sight filter.
+class spell_sapphiron_frost_explosion_40 : public SpellScript
 {
-    PrepareSpellScript(spell_sapphiron_frost_explosion);
+    PrepareSpellScript(spell_sapphiron_frost_explosion_40);
 
     void FilterTargets(std::list<WorldObject*>& targets)
     {
@@ -437,28 +437,32 @@ class spell_sapphiron_frost_explosion : public SpellScript
         if (!creature)
             return;
 
-        auto* ai = CAST_AI(boss_sapphiron_40::boss_sapphiron_40AI, creature->AI());
-        if (!ai)
-            return;
-
-        std::list<WorldObject*> tmplist;
-        for (WorldObject* target : targets)
+        if (auto* ai = CAST_AI(boss_sapphiron_40::boss_sapphiron_40AI, creature->AI()))
         {
-            if (target && ai->IsValidExplosionTarget(target))
-                tmplist.push_back(target);
+            targets.remove_if([ai](WorldObject* target) { return !target || !ai->IsValidExplosionTarget(target); });
+            return;
         }
 
-        targets.swap(tmplist);
+        float x, y, z;
+        GetExplTargetDest()->GetPosition(x, y, z);
+        targets.remove_if([caster, x, y, z](WorldObject* target) -> bool
+        {
+            Unit* unit = target->ToUnit();
+            if (unit && unit->HasUnitState(UNIT_STATE_MELEE_ATTACKING) && unit->IsWithinMeleeRange(caster))
+                return false;
+
+            return !target->IsWithinLOS(x, y, z, VMAP::ModelIgnoreFlags::M2);
+        });
     }
 
     void Register() override
     {
-        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_sapphiron_frost_explosion::FilterTargets, EFFECT_0, TARGET_UNIT_DEST_AREA_ENEMY);
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_sapphiron_frost_explosion_40::FilterTargets, EFFECT_0, TARGET_UNIT_DEST_AREA_ENEMY);
     }
 };
 
 void AddSC_boss_sapphiron_40()
 {
     new boss_sapphiron_40();
-    RegisterSpellScript(spell_sapphiron_frost_explosion);
+    RegisterSpellScriptWithArgs(spell_sapphiron_frost_explosion_40, "spell_sapphiron_frost_explosion");
 }

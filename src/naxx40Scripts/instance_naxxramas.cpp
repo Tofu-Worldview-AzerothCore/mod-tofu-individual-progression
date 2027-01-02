@@ -62,20 +62,6 @@ BossBoundaryData const boundaries =
     { BOSS_KELTHUZAD, new CircleBoundary(Position(3716.0f, -5107.0f), 85.0) }
 };
 
-struct LivingPoisonData
-{
-    Position Start {};
-    Position End {};
-    uint32 DespawnTime {};
-};
-
-static const LivingPoisonData LivingPoisonDataList[3]
-{
-    { Position { 3128.59, -3118.81, 293.346, 4.76754 }, Position { 3130.322, -3156.51,  293.324 }, 15200 },
-    { Position { 3154.25, -3125.7,  293.43,  4.47694 }, Position { 3144.779, -3158.416, 293.324 }, 14800 },
-    { Position { 3175.42, -3134.86, 293.34,  4.284   }, Position { 3158.778, -3164.201, 293.312 }, 14800 }
-};
-
 static const float HeiganPos[2]
 {
     2796, -3707
@@ -94,11 +80,6 @@ static constexpr std::array<uint32, HorsemanCount> HorsemanDataGroup
     DATA_SIR_ZELIEK_BOSS,
     DATA_LADY_BLAUMEUX_BOSS,
     DATA_THANE_KORTHAZZ_BOSS
-};
-
-static WorldLocation const SapphironTeleportPos
-{
-    NaxxramasMapId, 3498.300049f, -5349.490234f, 144.968002f, 1.3698910f
 };
 
 static DoorData const doorData[]
@@ -194,10 +175,11 @@ static ObjectData const gameObjectData[]
     { 0,                     0                       }
 };
 
-class instance_naxxramas : public InstanceScript
+// Tofu: the module's instance script replaces the core's for the whole map; its class name differs so the two do not share one symbol.
+class instance_naxxramas_40 : public InstanceScript
 {
 public:
-    instance_naxxramas(Map* map) : InstanceScript(map)
+    instance_naxxramas_40(Map* map) : InstanceScript(map)
     {
         SetHeaders(DataHeader);
         SetBossNumber(MAX_ENCOUNTERS);
@@ -829,99 +811,6 @@ private:
     bool _horsemanAchievement;
 };
 
-class npc_mr_bigglesworth : public NullCreatureAI
-{
-public:
-    npc_mr_bigglesworth(Creature* c) : NullCreatureAI(c) { }
-
-    void JustDied(Unit* /*killer*/) override
-    {
-        InstanceScript* instance = me->GetInstanceScript();
-        if (!instance)
-            return;
-
-        Creature* kelThuzard = instance->GetCreature(DATA_KELTHUZAD_BOSS);
-        if (!kelThuzard)
-            return;
-
-        kelThuzard->AI()->Talk(SAY_CAT_DIED);
-    }
-};
-
-class npc_living_poison : public NullCreatureAI
-{
-public:
-    npc_living_poison(Creature* c) : NullCreatureAI(c) { }
-
-    void UpdateAI(uint32 /*diff*/) override
-    {
-        if (me->SelectNearestTarget(1.5f, true))
-            me->CastSpell(me, SPELL_EXPLODE, true);
-    }
-};
-
-class npc_naxxramas_trigger : public NullCreatureAI
-{
-public:
-    npc_naxxramas_trigger(Creature* c) : NullCreatureAI(c) { }
-
-    void Reset() override
-    {
-        _events.Reset();
-        _events.ScheduleEvent(EVENT_SUMMON_LIVING_POISON, 5s);
-    }
-
-    void UpdateAI(uint32 diff) override
-    {
-        _events.Update(diff);
-        switch (_events.ExecuteEvent())
-        {
-            case EVENT_SUMMON_LIVING_POISON:
-            {
-                for (LivingPoisonData const& entry : LivingPoisonDataList)
-                    if (Creature* cr = me->SummonCreature(NPC_LIVING_POISON, entry.Start, TEMPSUMMON_TIMED_DESPAWN, entry.DespawnTime))
-                    {
-                        cr->AddUnitMovementFlag(MOVEMENTFLAG_WALKING);
-                        cr->GetMotionMaster()->MovePoint(0, entry.End, FORCED_MOVEMENT_NONE, 0.f, false);
-                    }
-
-                _events.Repeat(5s);
-                break;
-            }
-            default:
-                break;
-        }
-    }
-
-private:
-    EventMap _events;
-};
-
-class at_naxxramas_hub_portal : public AreaTriggerScript
-{
-public:
-    at_naxxramas_hub_portal() : AreaTriggerScript("at_naxxramas_hub_portal") { }
-
-    bool OnTrigger(Player* player, AreaTrigger const* /*trigger*/) override
-    {
-        if (!player->IsAlive() || player->IsInCombat())
-            return false;
-
-        InstanceScript* instance = player->GetInstanceScript();
-        if (!instance)
-            return false;
-
-        if ((instance->GetBossState(BOSS_MAEXXNA)  != DONE) ||
-            (instance->GetBossState(BOSS_LOATHEB)  != DONE) ||
-            (instance->GetBossState(BOSS_THADDIUS) != DONE) ||
-            (instance->GetBossState(BOSS_HORSEMAN) != DONE))
-            return false;
-
-        player->TeleportTo(SapphironTeleportPos);
-        return true;
-    }
-};
-
 class OnyNaxxLogoutTeleport : public PlayerScript
 {
 public:
@@ -963,12 +852,9 @@ private:
     }
 };
 
-void AddSC_instance_naxxramas()
+// Tofu: the name differs from the core's, or the linker takes this one for both and the core's Naxxramas instance file registers nothing.
+void AddSC_instance_naxxramas_40()
 {
-    RegisterInstanceScript(instance_naxxramas, NaxxramasMapId);
-    RegisterNaxxramasCreatureAI(npc_mr_bigglesworth);
-    RegisterNaxxramasCreatureAI(npc_living_poison);
-    RegisterNaxxramasCreatureAI(npc_naxxramas_trigger);
-    new at_naxxramas_hub_portal();
+    new GenericInstanceMapScript<instance_naxxramas_40>("instance_naxxramas", NaxxramasMapId);
     new OnyNaxxLogoutTeleport();
 }

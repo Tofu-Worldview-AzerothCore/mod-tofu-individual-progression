@@ -578,9 +578,9 @@ public:
 };
 
 // This will overwrite the declared 10 and 25 man pos_neg_charge to handle all versions of the spell script
-class spell_thaddius_pos_neg_charge : public SpellScript
+class spell_thaddius_pos_neg_charge_40 : public SpellScript
 {
-    PrepareSpellScript(spell_thaddius_pos_neg_charge);
+    PrepareSpellScript(spell_thaddius_pos_neg_charge_40);
 
     bool Validate(SpellInfo const* /*spellInfo*/) override
     {
@@ -634,14 +634,14 @@ class spell_thaddius_pos_neg_charge : public SpellScript
 
     void Register() override
     {
-        OnEffectHitTarget += SpellEffectFn(spell_thaddius_pos_neg_charge::HandleDamage, EFFECT_0, SPELL_EFFECT_SCHOOL_DAMAGE);
-        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_thaddius_pos_neg_charge::HandleTargets, EFFECT_0, TARGET_UNIT_SRC_AREA_ALLY);
+        OnEffectHitTarget += SpellEffectFn(spell_thaddius_pos_neg_charge_40::HandleDamage, EFFECT_0, SPELL_EFFECT_SCHOOL_DAMAGE);
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_thaddius_pos_neg_charge_40::HandleTargets, EFFECT_0, TARGET_UNIT_SRC_AREA_ALLY);
     }
 };
 
-class spell_thaddius_polarity_shift : public SpellScript
+class spell_thaddius_polarity_shift_40 : public SpellScript
 {
-    PrepareSpellScript(spell_thaddius_polarity_shift);
+    PrepareSpellScript(spell_thaddius_polarity_shift_40);
 
     bool Validate(SpellInfo const* /*spell*/) override
     {
@@ -665,7 +665,7 @@ class spell_thaddius_polarity_shift : public SpellScript
         {
             if (Creature* caster = GetCaster()->ToCreature())
             {
-                if (caster->GetEntry() == NPC_THADDIUS_40)
+                if (caster->GetEntry() == NPC_THADDIUS_40 || caster->GetEntry() == NPC_THADDIUS)
                 {
                     caster->AI()->Talk(SAY_ELECT);
                     caster->AI()->Talk(EMOTE_POLARITY_SHIFTED);
@@ -676,8 +676,8 @@ class spell_thaddius_polarity_shift : public SpellScript
 
     void Register() override
     {
-        OnEffectHitTarget += SpellEffectFn(spell_thaddius_polarity_shift::HandleDummy, EFFECT_0, SPELL_EFFECT_DUMMY);
-        AfterCast += SpellCastFn(spell_thaddius_polarity_shift::HandleAfterCast);
+        OnEffectHitTarget += SpellEffectFn(spell_thaddius_polarity_shift_40::HandleDummy, EFFECT_0, SPELL_EFFECT_DUMMY);
+        AfterCast += SpellCastFn(spell_thaddius_polarity_shift_40::HandleAfterCast);
     }
 };
 
@@ -702,27 +702,11 @@ public:
     };
 };
 
-class at_thaddius_entrance : public OnlyOnceAreaTriggerScript
-{
-public:
-    at_thaddius_entrance() : OnlyOnceAreaTriggerScript("at_thaddius_entrance") { }
-
-    bool _OnTrigger(Player* player, const AreaTrigger* /*trigger*/) override
-    {
-        if (InstanceScript* instance = player->GetInstanceScript())
-            if (instance->GetBossState(BOSS_THADDIUS) != DONE)
-                if (Creature* thaddius = instance->GetCreature(DATA_THADDIUS_BOSS))
-                    thaddius->AI()->Talk(SAY_GREET);
-        return false;
-    }
-};
-
 void AddSC_boss_thaddius_40()
 {
     new boss_thaddius_40();
     new boss_thaddius_summon_40();
     new npc_tesla();
-    RegisterSpellScript(spell_thaddius_pos_neg_charge);
-    RegisterSpellScript(spell_thaddius_polarity_shift);
-    new at_thaddius_entrance();
+    RegisterSpellScriptWithArgs(spell_thaddius_pos_neg_charge_40, "spell_thaddius_pos_neg_charge");
+    RegisterSpellScriptWithArgs(spell_thaddius_polarity_shift_40, "spell_thaddius_polarity_shift");
 }

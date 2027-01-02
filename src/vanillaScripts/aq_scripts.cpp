@@ -470,10 +470,10 @@ public:
     }
 };
 
-class npc_anachronos_the_ancient : public CreatureScript
+class npc_anachronos_the_ancient_ipp : public CreatureScript
 {
 public:
-    npc_anachronos_the_ancient() : CreatureScript("npc_anachronos_the_ancient") {}
+    npc_anachronos_the_ancient_ipp() : CreatureScript("npc_anachronos_the_ancient") {}
 
     CreatureAI* GetAI(Creature* creature) const override
     {
@@ -1083,7 +1083,7 @@ public:
 
                 if (Anachronos)
                 {
-                    if (npc_anachronos_the_ancient::npc_anachronos_the_ancientAI* anachronosAI = CAST_AI(npc_anachronos_the_ancient::npc_anachronos_the_ancientAI, Anachronos->AI()))
+                    if (npc_anachronos_the_ancient_ipp::npc_anachronos_the_ancientAI* anachronosAI = CAST_AI(npc_anachronos_the_ancient_ipp::npc_anachronos_the_ancientAI, Anachronos->AI()))
                         anachronosAI->PlayerGUID = player->GetGUID();
 
                     if (npc_anachronos_quest_trigger::npc_anachronos_quest_triggerAI* triggerAI = CAST_AI(npc_anachronos_quest_trigger::npc_anachronos_quest_triggerAI, trigger->AI()))
@@ -1106,6 +1106,6 @@ void AddSC_aq_scripts()
     new gobject_scarab_gong();
     new gobject_crystalline_tear();
     new npc_anachronos_quest_trigger();
-    new npc_anachronos_the_ancient();
+    new npc_anachronos_the_ancient_ipp();
     new npc_qiraj_war_spawn();
 }
