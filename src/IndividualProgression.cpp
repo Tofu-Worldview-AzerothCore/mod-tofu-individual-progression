@@ -492,6 +492,17 @@ void IndividualProgression::SyncBotsProgressionToLeader(Group* group)
 
 // ---- Tofu: per-character Progression mode ----
 
+// Whether a Progression character who has not reached the state is in the map. Rules for a whole raid use it; free characters and bots never count.
+bool IndividualProgression::hasProgressionCharacterBefore(Map* map, ProgressionState state)
+{
+    for (MapReference const& ref : map->GetPlayers())
+        if (Player* player = ref.GetSource())
+            if (player->IsInWorld() && isProgressionCharacter(player) && !hasPassedProgression(player, state))
+                return true;
+
+    return false;
+}
+
 bool IndividualProgression::isProgressionCharacter(Player* player)
 {
     if (!player || !isNormalAccount(player))

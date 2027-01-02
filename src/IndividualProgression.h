@@ -435,6 +435,7 @@ public:
     ProgressionEra GetEra(Player const* player) const;
     void RefreshEra(Player* player) const;
     bool isProgressionCharacter(Player* player);
+    bool hasProgressionCharacterBefore(Map* map, ProgressionState state);
     void ApplyTofuMode(Player* player);
     void SetProgressionMode(Player* player, bool on);
     void ResetBotToLastTier(Player* player);
