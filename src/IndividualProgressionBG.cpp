@@ -72,7 +72,7 @@ public:
 
         uint32_t rewardItemId = static_cast<uint32_t>(MarkOfHonor::NONE);
 
-        const BattlegroundTypeId battlegroundType = battleground->GetBgTypeID();
+        const BattlegroundTypeId battlegroundType = battleground->GetBgTypeID(true); // Tofu: the map played, not the Random Battleground queue
         const BattlegroundRewardMap::const_iterator rewardIterator = this->battlegroundRewardMap.find(battlegroundType);
 
         if (rewardIterator != this->battlegroundRewardMap.end())

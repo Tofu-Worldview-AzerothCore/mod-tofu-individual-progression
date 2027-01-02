@@ -774,7 +774,10 @@ public:
             return false;
         }
         // Tofu: a free character is never asked for an attunement; the quests that give it are closed at the last tier.
-        bool const attunementNeeded = sIndividualProgression->isProgressionCharacter(player);
+        bool const progression = sIndividualProgression->isProgressionCharacter(player);
+        // Tofu: each attunement ends where its patch lifted it. The Eye and Serpentshrine in 2.1.2, during the Hyjal tier; Hyjal and the Black Temple in 2.4, with Sunwell.
+        bool const tierFiveAttunement = progression && !sIndividualProgression->hasPassedProgression(player, PROGRESSION_TBC_TIER_2);
+        bool const tierSixAttunement = progression && !sIndividualProgression->hasPassedProgression(player, PROGRESSION_TBC_TIER_4);
         if (mapid == MAP_TEMPEST_KEEP)
         {
             if (!sIndividualProgression->hasPassedProgression(player, PROGRESSION_TBC_TIER_1))
@@ -782,12 +785,12 @@ public:
                 ChatHandler(player->GetSession()).PSendSysMessage("Progression Level Required = |cff00ffff{}|r", PROGRESSION_TBC_TIER_1);
                 return false;
             }
- 			else if (attunementNeeded && !player->HasItemCount(ITEM_TEMPEST_KEY))
+ 			else if (tierFiveAttunement && !player->HasItemCount(ITEM_TEMPEST_KEY))
             {
                 ChatHandler(player->GetSession()).PSendSysMessage("You must possess the Tempest Key to enter The Eye.");
                 return false;
             }
- 			else if (attunementNeeded && player->GetQuestStatus(TRIAL_MAGTHERIDON) != QUEST_STATUS_REWARDED)
+ 			else if (tierFiveAttunement && player->GetQuestStatus(TRIAL_MAGTHERIDON) != QUEST_STATUS_REWARDED)
             {
                 ChatHandler(player->GetSession()).PSendSysMessage("You must complete the quest Trial of the Naaru: Magtheridon to enter The Eye.");
                 return false;
@@ -800,7 +803,7 @@ public:
                 ChatHandler(player->GetSession()).PSendSysMessage("Progression Level Required = |cff00ffff{}|r", PROGRESSION_TBC_TIER_1);
                 return false;
             }
- 			else if (attunementNeeded && player->GetQuestStatus(CUDGEL_OF_KARDESH) != QUEST_STATUS_REWARDED)
+ 			else if (tierFiveAttunement && player->GetQuestStatus(CUDGEL_OF_KARDESH) != QUEST_STATUS_REWARDED)
             {
                 ChatHandler(player->GetSession()).PSendSysMessage("You must complete the quest The Cudgel of Kar\'desh to enter Serpentshrine Reservoir.");
                 return false;
@@ -813,7 +816,7 @@ public:
                 ChatHandler(player->GetSession()).PSendSysMessage("Progression Level Required = |cff00ffff{}|r", PROGRESSION_TBC_TIER_2);
                 return false;
             }
- 			else if (attunementNeeded && player->GetQuestStatus(VIALS_OF_ETERNITY) != QUEST_STATUS_REWARDED)
+ 			else if (tierSixAttunement && player->GetQuestStatus(VIALS_OF_ETERNITY) != QUEST_STATUS_REWARDED)
             {
                 ChatHandler(player->GetSession()).PSendSysMessage("You must complete the quest The Vials of Eternity to enter the Battle of Mount Hyjal.");
                 return false;
@@ -826,7 +829,7 @@ public:
                 ChatHandler(player->GetSession()).PSendSysMessage("Progression Level Required = |cff00ffff{}|r", PROGRESSION_TBC_TIER_2);
                 return false;
             }
- 			else if (attunementNeeded && !player->HasItemCount(ITEM_MEDALLION_OF_KARABOR) && !player->HasItemCount(ITEM_BLESSED_MEDALLION_OF_KARABOR))
+ 			else if (tierSixAttunement && !player->HasItemCount(ITEM_MEDALLION_OF_KARABOR) && !player->HasItemCount(ITEM_BLESSED_MEDALLION_OF_KARABOR))
             {
                 ChatHandler(player->GetSession()).PSendSysMessage("You must possess the Medallion of Karabor to enter the Black Temple.");
                 return false;
